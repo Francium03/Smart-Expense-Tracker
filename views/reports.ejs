@@ -1,0 +1,134 @@
+<%- include("partials/header") %>
+<%- include("partials/navbar") %>
+
+<div class="back-container">
+    <button class="back-btn" onclick="window.location.href='/dashboard'">
+        ← Back to Dashboard
+    </button>
+</div>
+
+<section class="dashboard">
+    <h1>Financial Reports 📊</h1>
+    <p class="report-subtitle">
+        Track your income, expenses and savings in one place.
+    </p>
+    <div class="summary">
+        <div class="card">
+            <h3>Total Income</h3>
+            <p>₹<%= totalIncome %></p>
+        </div>
+        <div class="card">
+            <h3>Total Expense</h3>
+            <p>₹<%= totalExpense %></p>
+        </div>
+        <div class="card">
+            <h3>Net Savings</h3>
+            <p>₹<%= netSavings %></p>
+        </div>
+    </div>
+    <% if (Object.keys(expenseData).length> 0) { %>
+        <div class="chart-section">
+            <div class="chart-card">
+                <canvas id="expenseChart"></canvas>
+            </div>
+            <div class="expense-summary">
+                <h3>Expense Breakdown</h3>
+                <% for(let category in expenseData){ %>
+                    <div class="expense-item">
+                        <span>
+                            <%= category %>
+                        </span>
+                        <strong>₹<%= expenseData[category] %></strong>
+                    </div>
+                    <% } %>
+            </div>
+        </div>
+    <% } %>
+    
+
+    <div class="search-container">
+        <form action="/reports" method="GET">
+            <input type="text" name="search" placeholder="Search by title..." value="<%= search || '' %>">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <div class="dashboard-actions">
+        <a href="/reports<%= search ? '?search=' + encodeURIComponent(search) : '' %>"
+            class="btn all-btn <%= type === 'All' ? 'active-btn' : '' %>">
+            All
+        </a>
+        <a href="/reports?type=Income<%= search ? '&search=' + encodeURIComponent(search) : '' %>"
+            class="btn income-btn <%= type === 'Income' ? 'active-btn' : '' %>">
+            Income
+        </a>
+        <a href="/reports?type=Expense<%= search ? '&search=' + encodeURIComponent(search) : '' %>"
+            class="btn expense-btn <%= type === 'Expense' ? 'active-btn' : '' %>">
+            Expense
+        </a>
+    </div>
+
+    <div class="transactions">
+        <% if (transactions.length> 0) { %>
+            <% transactions.forEach(transaction=> { %>
+                <div class="transaction">
+                    <div>
+                        <h3><%= transaction.title %></h3>
+                         <p><%= transaction.category %></p>
+                        <% if(transaction.type==="Income" ){ %>
+                        <span class="income-badge">
+                             🟢 Income
+                        </span>
+                        <% }else { %>
+                            <span class="expense-badge">
+                                🔴 Expense
+                            </span>
+                        <% } %>
+                    </div>
+                    <h3>₹<%= transaction.amount %></h3>
+                </div>
+        <% }) %>
+        <% } else { %>
+            <div class="no-transactions">
+                <h3>No transactions found</h3>
+                <p>Try a different search or clear the current filter.</p>
+            </div>
+        <% } %>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const expenseData = <%- JSON.stringify(expenseData || {}) %>;
+    const labels = Object.keys(expenseData);
+    const amounts = Object.values(expenseData);
+    const ctx = document.getElementById("expenseChart");
+    new Chart(ctx, {
+            type: "pie",
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: "Expenses",
+                    data: amounts,
+                    backgroundColor: [
+                        "#e74c3c",
+                        "#3498db",
+                        "#2ecc71",
+                        "#f39c12",
+                        "#9b59b6",
+                        "#1abc9c",
+                        "#34495e",
+                        "#e67e22"
+                    ],
+                    borderColor: "#ffffff",
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+            }
+        });
+</script>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,87 @@
+<%- include("partials/header") %>
+<%- include("partials/navbar") %>
+
+<section class="dashboard">
+    <h1>Dashboard 📊</h1>
+    
+    <div class="summary-row">
+    
+        <div class="card">
+            <h3>Current Balance</h3>
+            <p>₹<%= currentBalance.toLocaleString('en-IN') %></p>
+        </div>
+    
+        <div class="card">
+            <h3>Total Income</h3>
+            <p>₹<%= totalIncome.toLocaleString('en-IN') %></p>
+        </div>
+    
+        <div class="card">
+            <h3>Total Expenses</h3>
+            <p>₹<%= totalExpense.toLocaleString('en-IN') %></p>
+        </div>
+    </div>
+
+    <div class="summary-row summary-bottom">
+        <div class="card">
+            <h3>Total Budget</h3>
+            <p>₹<%= totalBudget.toLocaleString('en-IN') %></p>
+        </div>
+        
+        <div class="card">
+            <h3>Budget Left</h3>
+            <p>₹<%= budgetLeft.toLocaleString('en-IN') %></p>
+        </div>
+
+    </div>
+        
+    <div class="dashboard-actions">
+        <button class="btn income-btn" onclick="window.location.href='/add-income'">
+            + Add Income
+        </button>
+    
+        <button class="btn expense-btn" onclick="window.location.href='/add-expense'">
+            + Add Expense
+        </button>
+    
+        <button class="btn report-btn" onclick="window.location.href='/reports'">
+            View Reports
+        </button>
+    
+        <button class="btn logout-btn" onclick="window.location.href='/logout'">
+            Logout
+        </button>
+    </div>
+
+    <h2 class="transaction-title">Recent Transactions</h2>
+    <div class="transactions">
+    
+        <% transactions.forEach(transaction=> { %>
+            <div class="transaction <%= transaction.type.toLowerCase() %>">
+                <div class="transaction-info">
+                    <h3><%= transaction.title %></h3>
+                    <p><%= transaction.category %></p>
+                </div>
+                <div class="transaction-actions">
+                    <h3 class="transaction-amount">
+                        ₹<%= transaction.amount.toLocaleString('en-IN') %>
+                    </h3>
+                    <div class="action-buttons">
+                        <button class="edit-btn" onclick="window.location.href='/edit-transaction/<%= transaction._id %>'">
+                            ✏ Edit
+                        </button>
+                
+                        <form action="/delete-transaction/<%= transaction._id %>" method="POST">
+                            <button class="delete-btn">
+                                🗑 Delete
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+    </div>
+</section>
+
+<%- include("partials/footer") %>

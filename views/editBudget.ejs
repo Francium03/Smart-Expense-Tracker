@@ -1,0 +1,18 @@
+<%- include("partials/header") %>
+<%- include("partials/navbar") %>
+<div class="budget-container">
+    <h1>Edit Budget</h1>
+    <form action="/budget/edit/<%= budget._id %>" method="POST">
+        <label>Category</label>
+        <input type="text" value="<%= budget.category %>" readonly>
+        <label>Monthly Budget (₹)</label>
+        <input type="number" name="amount" value="<%= budget.amount %>" required>
+        <button type="submit">
+            Update Budget
+        </button>
+    </form>
+    <a href="/budget" class="back-btn">
+        ← Back to Budget
+    </a>
+</div>
+<%- include("partials/footer") %>

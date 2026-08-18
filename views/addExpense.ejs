@@ -1,0 +1,28 @@
+<%- include("partials/header") %>
+<%- include("partials/navbar") %>
+
+<section class="login-container">
+    <div class="form-box">
+        <h1>💸 Add Expense</h1>
+        <p class="form-subtitle">
+            Record a new expense quickly.
+        </p>
+        <form action="/add-expense" method="POST">
+
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" placeholder="Enter expense title" required>
+
+            <label for="amount">Amount</label>
+            <input type="number" id="amount" name="amount" placeholder="Enter amount" required>
+
+            <label for="category">Category</label>
+            <input type="text" id="category" name="category" placeholder="Enter category" required>
+
+            <button type="submit" class="update-btn">
+                Add Expense
+            </button>
+        </form>
+    </div>
+</section>
+
+<%- include("partials/footer") %>
